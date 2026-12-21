@@ -30,7 +30,7 @@
 - Prompt based image editing through the Gemini API.
 - A Three.js animated hero scene with looping mountain, beach, forest, desert, city, and snow prompts.
 - An Express API for image transforms and optional MongoDB, Google sign-in, Gemini, and remove.bg integrations.
-- An animated sunny street scene with vegetable, barber, and flower shops; a visitor opens the Pixelroom gate and walks inside while the creator credit types and the LinkedIn link appears.
+- An animated sunny street scene with vegetable, barber, and flower shops; a visitor pauses at the Pixelroom gate, opens it, and walks inside. The loading scene remains for five seconds after entry so visitors can read the creator credit and LinkedIn link.
 
 ## Run locally
 

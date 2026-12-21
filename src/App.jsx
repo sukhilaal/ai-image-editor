@@ -532,9 +532,9 @@ function BrandMark() {
   return <span className="logo-icon" aria-hidden="true"><span className="pixel-grid"><i /><i /><i /><i /></span><svg className="logo-cursor" viewBox="0 0 24 28"><path d="M3 2.5v17.8l4.8-4.5 3.5 8.1 3.1-1.4-3.5-8.1h6.8L3 2.5Z" fill="#181a17" stroke="#f2f0e9" strokeWidth="1.3" strokeLinejoin="round" /></svg><span className="logo-click" /></span>;
 }
 
-function StorefrontLoadingScene() {
+function StorefrontLoadingScene({ walkerWaiting }) {
   return (
-    <div className="walk-scene" aria-hidden="true">
+    <div className={`walk-scene${walkerWaiting ? ' walker-waiting' : ''}`} aria-hidden="true">
       <div className="street-sky"><span className="street-sun" /><i className="street-star street-star-one" /><i className="street-star street-star-two" /><i className="street-star street-star-three" /></div>
       <div className="street-caption"><span>THE LITTLE CREATIVE STREET</span><span>ONE LAST STOP BEFORE YOUR IDEAS</span></div>
       <div className="shop-row">
@@ -554,7 +554,7 @@ function LoadingScreen({ visible, typedCreator }) {
     <div className={`loading-screen${visible ? '' : ' loading-exit'}`} aria-hidden={!visible}>
       <div className="loading-card" role={visible ? 'status' : undefined} aria-live="polite">
         <div className="loading-brand"><BrandMark /><span>pixelroom<span>.</span></span></div>
-        <StorefrontLoadingScene />
+        <StorefrontLoadingScene walkerWaiting={walkerWaiting} />
         <div className="loading-credit-row">
           <p className="loading-credit"><span>{typedCreator}</span><i aria-hidden="true" /></p>
           <a className={`loading-link${typedCreator.length > 23 ? ' loading-link-visible' : ''}`} href="https://www.linkedin.com/in/sukhilaal/" target="_blank" rel="noreferrer" tabIndex={visible && typedCreator.length > 23 ? 0 : -1}>
@@ -570,6 +570,7 @@ function LoadingScreen({ visible, typedCreator }) {
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [typedCreator, setTypedCreator] = useState('');
+  const [walkerWaiting, setWalkerWaiting] = useState(false);
   const [file, setFile] = useState(null);
   const [url, setUrl] = useState('');
   const [result, setResult] = useState('');
@@ -592,9 +593,13 @@ export default function App() {
       setTypedCreator(credit.slice(0, index));
       if (index >= credit.length) window.clearInterval(typing);
     }, 62);
-    const dismiss = window.setTimeout(() => setLoading(false), 7200);
+    const arrive = window.setTimeout(() => setWalkerWaiting(true), 4900);
+    const enter = window.setTimeout(() => setWalkerWaiting(false), 6000);
+    const dismiss = window.setTimeout(() => setLoading(false), 12200);
     return () => {
       window.clearInterval(typing);
+      window.clearTimeout(arrive);
+      window.clearTimeout(enter);
       window.clearTimeout(dismiss);
     };
   }, []);

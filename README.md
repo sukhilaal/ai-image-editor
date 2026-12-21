@@ -30,6 +30,7 @@
 - Prompt based image editing through the Gemini API.
 - A Three.js animated hero scene with looping mountain, beach, forest, desert, city, and snow prompts.
 - An Express API for image transforms and optional MongoDB, Google sign-in, Gemini, and remove.bg integrations.
+- A short animated loading card crediting Om Aman Srivastava, with a direct LinkedIn follow link.
 
 ## Run locally
 
@@ -50,6 +51,15 @@ npm run dev
 The client runs at `http://localhost:5173`; the API runs at `http://localhost:4000`.
 
 Add provider credentials to `server/.env` for the features that need them. Never commit `.env` files or API keys. For Vercel, configure production credentials in the project’s Environment Variables.
+
+## Google sign-in setup
+
+Google sign-in uses Google Identity Services. Create an OAuth client with application type **Web application**, then allow these JavaScript origins:
+
+- `https://ai-image-editor-inky.vercel.app`
+- `http://localhost:5173` for local development
+
+Set its client ID as `GOOGLE_CLIENT_ID` in the Vercel production environment (and `server/.env` locally). This ID-token flow does not use a client secret. MongoDB is optional for verifying a sign-in; add `MONGODB_URI` to persist account records and credits.
 
 ## Environment variables
 

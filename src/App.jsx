@@ -532,7 +532,26 @@ function BrandMark() {
   return <span className="logo-icon" aria-hidden="true"><span className="pixel-grid"><i /><i /><i /><i /></span><svg className="logo-cursor" viewBox="0 0 24 28"><path d="M3 2.5v17.8l4.8-4.5 3.5 8.1 3.1-1.4-3.5-8.1h6.8L3 2.5Z" fill="#181a17" stroke="#f2f0e9" strokeWidth="1.3" strokeLinejoin="round" /></svg><span className="logo-click" /></span>;
 }
 
+function LoadingScreen({ visible, typedCreator }) {
+  return (
+    <div className={`loading-screen${visible ? '' : ' loading-exit'}`} aria-hidden={!visible}>
+      <div className="loading-card" role={visible ? 'status' : undefined} aria-live="polite">
+        <div className="loading-brand"><BrandMark /><span>pixelroom<span>.</span></span></div>
+        <div className="loading-orbit" aria-hidden="true"><i /><i /><b /></div>
+        <p className="loading-kicker">A SMALL SPACE FOR BIG IDEAS</p>
+        <p className="loading-credit"><span>{typedCreator}</span><i aria-hidden="true" /></p>
+        <a className={`loading-link${typedCreator.length > 23 ? ' loading-link-visible' : ''}`} href="https://www.linkedin.com/in/sukhilaal/" target="_blank" rel="noreferrer" tabIndex={visible && typedCreator.length > 23 ? 0 : -1}>
+          <span className="linkedin-mark">in</span> Follow on LinkedIn <ArrowUpRight size={14} />
+        </a>
+        <div className="loading-track" aria-hidden="true"><i /></div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
+  const [loading, setLoading] = useState(true);
+  const [typedCreator, setTypedCreator] = useState('');
   const [file, setFile] = useState(null);
   const [url, setUrl] = useState('');
   const [result, setResult] = useState('');
@@ -546,6 +565,21 @@ export default function App() {
   const [googleClientId, setGoogleClientId] = useState('');
   const [user, setUser] = useState(null);
   const input = useRef(null);
+
+  useEffect(() => {
+    const credit = 'Made By Om Aman Srivastava';
+    let index = 0;
+    const typing = window.setInterval(() => {
+      index += 1;
+      setTypedCreator(credit.slice(0, index));
+      if (index >= credit.length) window.clearInterval(typing);
+    }, 62);
+    const dismiss = window.setTimeout(() => setLoading(false), 3900);
+    return () => {
+      window.clearInterval(typing);
+      window.clearTimeout(dismiss);
+    };
+  }, []);
 
   useEffect(() => {
     fetch('/api/auth/config').then((response) => response.json())
@@ -686,6 +720,7 @@ export default function App() {
 
   return (
     <>
+      <LoadingScreen visible={loading} typedCreator={typedCreator} />
       <header className="nav">
         <a className="logo" href="#top" aria-label="Pixelroom home"><BrandMark />pixelroom<span className="logo-dot">.</span></a>
         <nav className="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#how">Our process</a><a href="#pricing">Plans</a></nav>

@@ -1,0 +1,6 @@
+node_modules
+server/.env
+dist
+.vercel
+.env*
+!server/.env.example

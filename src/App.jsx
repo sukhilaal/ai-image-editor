@@ -595,7 +595,7 @@ export default function App() {
     }, 62);
     const arrive = window.setTimeout(() => setWalkerWaiting(true), 4900);
     const enter = window.setTimeout(() => setWalkerWaiting(false), 6000);
-    const dismiss = window.setTimeout(() => setLoading(false), 12200);
+    const dismiss = window.setTimeout(() => setLoading(false), 10200);
     return () => {
       window.clearInterval(typing);
       window.clearTimeout(arrive);

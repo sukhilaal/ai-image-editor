@@ -16,14 +16,15 @@ const features = [
 ];
 
 const techStack = [
-  ['React', 'react', '61DAFB'],
-  ['Vite', 'vite', '646CFF'],
-  ['Three.js', 'threedotjs', '000000'],
-  ['Node.js', 'nodedotjs', '5FA04E'],
-  ['Express', 'express', '000000'],
-  ['MongoDB', 'mongodb', '47A248'],
-  ['Gemini', 'googlegemini', '8E75B2'],
-  ['Sharp', 'sharp', '99CC00'],
+  ['React', 'react', '61DAFB', '#202a35', '#fff'],
+  ['Vite', 'vite', 'ffffff', '#646cff', '#fff'],
+  ['JavaScript', 'javascript', '111111', '#f7df1e', '#111'],
+  ['Three.js', 'threedotjs', 'ffffff', '#16191b', '#fff'],
+  ['Node.js', 'nodedotjs', 'ffffff', '#398348', '#fff'],
+  ['Express', 'express', 'ffffff', '#242526', '#fff'],
+  ['MongoDB', 'mongodb', 'ffffff', '#168d4b', '#fff'],
+  ['Google Gemini', 'googlegemini', 'ffffff', '#3978e8', '#fff'],
+  ['Sharp', 'sharp', '171914', '#c5e86c', '#171914'],
 ];
 
 function blobToDataUrl(blob) {
@@ -705,8 +706,14 @@ export default function App() {
         </section>
 
         <section className="stack-section" aria-labelledby="stack-title">
-          <div className="stack-heading"><span className="section-tag" id="stack-title">THE TOOLS BEHIND THE WORK</span><span>Thoughtful tech, working together.</span></div>
-          <div className="stack-grid">{techStack.map(([name, icon, color]) => <div className="stack-card" key={name} style={{ '--brand': `#${color}` }}><span className="stack-icon"><img src={`https://cdn.simpleicons.org/${icon}/${color}`} alt="" loading="lazy" /></span><span>{name}</span></div>)}</div>
+          <h2 className="stack-title" id="stack-title">A little creativity, <i>built with great tools.</i></h2>
+          <p className="stack-subtitle">A small studio for images, powered by a thoughtful stack.</p>
+          <div className="project-links">
+            <a className="project-link live-link" href="https://ai-image-editor-beta-wheat.vercel.app" target="_blank" rel="noreferrer"><span><ArrowUpRight size={15} /> LIVE APP</span><strong>AI-IMAGE-EDITOR-BETA-WHEAT.VERCEL.APP</strong></a>
+            <a className="project-link github-link" href="https://github.com/sukhilaal/ai-image-editor" target="_blank" rel="noreferrer"><span><img src="https://cdn.simpleicons.org/github/ffffff" alt="" /> GITHUB</span><strong>AI-IMAGE-EDITOR</strong></a>
+          </div>
+          <h3 className="stack-label">Tech stack</h3>
+          <div className="stack-grid">{techStack.map(([name, icon, logoColor, background, foreground]) => <div className="stack-card" key={name} style={{ '--badge-bg': background, '--badge-fg': foreground }}><img src={`https://cdn.simpleicons.org/${icon}/${logoColor}`} alt="" loading="lazy" /><span>{name}</span></div>)}</div>
         </section>
 
         <section className="editor-section" id="editor">

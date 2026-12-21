@@ -709,7 +709,7 @@ export default function App() {
           <h2 className="stack-title" id="stack-title">A little creativity, <i>built with great tools.</i></h2>
           <p className="stack-subtitle">A small studio for images, powered by a thoughtful stack.</p>
           <div className="project-links">
-            <a className="project-link live-link" href="https://ai-image-editor-beta-wheat.vercel.app" target="_blank" rel="noreferrer"><span><ArrowUpRight size={15} /> LIVE APP</span><strong>AI-IMAGE-EDITOR-BETA-WHEAT.VERCEL.APP</strong></a>
+            <a className="project-link live-link" href="https://ai-image-editor-inky.vercel.app/" target="_blank" rel="noreferrer"><span><ArrowUpRight size={15} /> LIVE APP</span><strong>AI-IMAGE-EDITOR-INKY.VERCEL.APP</strong></a>
             <a className="project-link github-link" href="https://github.com/sukhilaal/ai-image-editor" target="_blank" rel="noreferrer"><span><img src="https://cdn.simpleicons.org/github/ffffff" alt="" /> GITHUB</span><strong>AI-IMAGE-EDITOR</strong></a>
           </div>
           <h3 className="stack-label">Tech stack</h3>

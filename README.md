@@ -1,21 +1,56 @@
 # AI Image Editor
 
-A standalone image editing SaaS scaffold based on the supplied PDF: React/Vite client, Express API, MongoDB account/credit schema, Google credential verification endpoint, Sharp image transforms, and remove.bg integration point.
+<p align="center">
+  <strong>A considered little workspace for editing and transforming images.</strong>
+</p>
 
-## Run
+<p align="center">
+  <a href="https://ai-image-editor-inky.vercel.app/"><img src="https://img.shields.io/badge/LIVE%20APP-AI--IMAGE--EDITOR--INKY.VERCEL.APP-1B6847?style=for-the-badge&logo=vercel&logoColor=white" alt="Open the live AI Image Editor app" /></a>
+  <a href="https://github.com/sukhilaal/ai-image-editor"><img src="https://img.shields.io/badge/GITHUB-AI--IMAGE--EDITOR-242526?style=for-the-badge&logo=github&logoColor=white" alt="View the AI Image Editor source on GitHub" /></a>
+</p>
 
-- Node 20+
-- `npm install`
-- Copy `server/.env.example` to `server/.env`
-- `npm run server` in one terminal
-- `npm run dev` in another
+## Tech stack
 
-The client runs at http://localhost:5173 and API at http://localhost:4000.
+<p>
+  <img src="https://img.shields.io/badge/REACT-202A35?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/VITE-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/THREE.JS-16191B?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/NODE.JS-398348?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/EXPRESS-242526?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/MONGODB-168D4B?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/GOOGLE%20GEMINI-3978E8?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/SHARP-C5E86C?style=for-the-badge&logo=sharp&logoColor=171914" alt="Sharp" />
+</p>
 
-## Included
+## What it includes
 
-Responsive landing page; image upload with 15 MB/image validation; local preview and downloads; resizer, compressor, filter and format conversion; server image transform endpoints; Google ID-token verification endpoint; 10-credit account default and ledger model; API readiness endpoint; background-removal provider integration via `REMOVEBG_API_KEY`.
+- A responsive image workspace with upload, preview, replace, and download.
+- Image resizing, compression, format conversion, and a filter preset.
+- Prompt based image editing through the Gemini API.
+- A Three.js animated hero scene with looping mountain, beach, forest, desert, city, and snow prompts.
+- An Express API for image transforms and optional MongoDB, Google sign-in, Gemini, and remove.bg integrations.
 
-## Configuration gaps
+## Run locally
 
-Google OAuth browser flow, signed session issuance, Cloudinary persistence, credit deduction/refund transactions and Razorpay order/signature/webhook routes need completion before production. Credentials are never shipped to the browser. Razorpay UI stays inactive until real server verification is implemented. The UI does not claim these unconfigured features are live.
+Requirements: Node.js 20 or newer.
+
+```bash
+npm install
+cp server/.env.example server/.env
+npm run server
+```
+
+In another terminal, start the client:
+
+```bash
+npm run dev
+```
+
+The client runs at `http://localhost:5173`; the API runs at `http://localhost:4000`.
+
+Add provider credentials to `server/.env` for the features that need them. Never commit `.env` files or API keys. For Vercel, configure production credentials in the project’s Environment Variables.
+
+## Environment variables
+
+See [`server/.env.example`](server/.env.example) for the supported variable names, including `GEMINI_API_KEY`, `MONGODB_URI`, and `REMOVEBG_API_KEY`.

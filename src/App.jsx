@@ -592,7 +592,7 @@ export default function App() {
       setTypedCreator(credit.slice(0, index));
       if (index >= credit.length) window.clearInterval(typing);
     }, 62);
-    const dismiss = window.setTimeout(() => setLoading(false), 6200);
+    const dismiss = window.setTimeout(() => setLoading(false), 7200);
     return () => {
       window.clearInterval(typing);
       window.clearTimeout(dismiss);

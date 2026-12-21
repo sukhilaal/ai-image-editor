@@ -549,7 +549,7 @@ function StorefrontLoadingScene({ walkerWaiting }) {
   );
 }
 
-function LoadingScreen({ visible, typedCreator }) {
+function LoadingScreen({ visible, typedCreator, walkerWaiting }) {
   return (
     <div className={`loading-screen${visible ? '' : ' loading-exit'}`} aria-hidden={!visible}>
       <div className="loading-card" role={visible ? 'status' : undefined} aria-live="polite">
@@ -743,7 +743,7 @@ export default function App() {
 
   return (
     <>
-      <LoadingScreen visible={loading} typedCreator={typedCreator} />
+      <LoadingScreen visible={loading} typedCreator={typedCreator} walkerWaiting={walkerWaiting} />
       <header className="nav">
         <a className="logo" href="#top" aria-label="Pixelroom home"><BrandMark />pixelroom<span className="logo-dot">.</span></a>
         <nav className="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#how">Our process</a><a href="#pricing">Plans</a></nav>

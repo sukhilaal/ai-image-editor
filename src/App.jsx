@@ -15,6 +15,17 @@ const features = [
   ['06', 'Prompt edit', 'Describe a change and let Gemini edit the image.'],
 ];
 
+const techStack = [
+  ['React', 'react', '61DAFB'],
+  ['Vite', 'vite', '646CFF'],
+  ['Three.js', 'threedotjs', '000000'],
+  ['Node.js', 'nodedotjs', '5FA04E'],
+  ['Express', 'express', '000000'],
+  ['MongoDB', 'mongodb', '47A248'],
+  ['Gemini', 'googlegemini', '8E75B2'],
+  ['Sharp', 'sharp', '99CC00'],
+];
+
 function blobToDataUrl(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -691,6 +702,11 @@ export default function App() {
           </div>
           <div className="hero-visual"><MountainScene /></div>
           <a className="scroll-cue" href="#editor"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
+        </section>
+
+        <section className="stack-section" aria-labelledby="stack-title">
+          <div className="stack-heading"><span className="section-tag" id="stack-title">THE TOOLS BEHIND THE WORK</span><span>Thoughtful tech, working together.</span></div>
+          <div className="stack-grid">{techStack.map(([name, icon, color]) => <div className="stack-card" key={name} style={{ '--brand': `#${color}` }}><span className="stack-icon"><img src={`https://cdn.simpleicons.org/${icon}/${color}`} alt="" loading="lazy" /></span><span>{name}</span></div>)}</div>
         </section>
 
         <section className="editor-section" id="editor">

@@ -30,7 +30,7 @@
 - Prompt based image editing through the Gemini API.
 - A Three.js animated hero scene with looping mountain, beach, forest, desert, city, and snow prompts.
 - An Express API for image transforms and optional MongoDB, Google sign-in, Gemini, and remove.bg integrations.
-- A short animated loading card crediting Om Aman Srivastava, with a direct LinkedIn follow link.
+- An animated loading scene of a visitor walking through a row of shops into the Pixelroom studio; it types the creator credit and links to LinkedIn.
 
 ## Run locally
 

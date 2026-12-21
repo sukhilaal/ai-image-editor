@@ -532,17 +532,35 @@ function BrandMark() {
   return <span className="logo-icon" aria-hidden="true"><span className="pixel-grid"><i /><i /><i /><i /></span><svg className="logo-cursor" viewBox="0 0 24 28"><path d="M3 2.5v17.8l4.8-4.5 3.5 8.1 3.1-1.4-3.5-8.1h6.8L3 2.5Z" fill="#181a17" stroke="#f2f0e9" strokeWidth="1.3" strokeLinejoin="round" /></svg><span className="logo-click" /></span>;
 }
 
+function StorefrontLoadingScene() {
+  return (
+    <div className="walk-scene" aria-hidden="true">
+      <div className="street-sky"><span className="street-moon" /><i className="street-star street-star-one" /><i className="street-star street-star-two" /><i className="street-star street-star-three" /></div>
+      <div className="street-caption"><span>THE LITTLE CREATIVE STREET</span><span>ONE LAST STOP BEFORE YOUR IDEAS</span></div>
+      <div className="shop-row">
+        <div className="storefront shop-objects"><span className="shop-sign">GOOD THINGS</span><div className="shop-awning"><i /><i /><i /><i /><i /></div><div className="shop-window"><span className="shop-vase" /><span className="shop-plant" /></div><div className="shop-door" /></div>
+        <div className="storefront shop-flora"><span className="shop-sign">MORNING / FLORA</span><div className="shop-awning"><i /><i /><i /><i /><i /></div><div className="shop-window"><span className="flower-pot">✿</span><span className="flower-pot flower-two">✿</span></div><div className="shop-door" /></div>
+        <div className="storefront shop-photo"><span className="shop-sign">THE PHOTO ROOM</span><div className="shop-awning"><i /><i /><i /><i /><i /></div><div className="shop-window"><span className="photo-print" /><span className="photo-print photo-two" /></div><div className="shop-door" /></div>
+        <div className="storefront pixel-store"><span className="shop-sign pixel-sign"><b>pixelroom<span>.</span></b><small>IMAGE STUDIO</small></span><div className="shop-awning"><i /><i /><i /><i /><i /><i /></div><div className="shop-window pixel-window"><span className="window-art" /><span className="window-spark">✳</span></div><div className="shop-door pixel-door"><i /></div></div>
+        <div className="street-walker"><span className="walker-shadow" /><span className="walker-person"><i className="walker-hair" /><i className="walker-head" /><i className="walker-scarf" /><i className="walker-coat" /><i className="walker-arm walker-arm-left" /><i className="walker-arm walker-arm-right" /><i className="walker-leg walker-leg-left" /><i className="walker-leg walker-leg-right" /></span></div>
+      </div>
+      <div className="street-ground"><span className="street-line" /><span className="street-glow" /></div>
+    </div>
+  );
+}
+
 function LoadingScreen({ visible, typedCreator }) {
   return (
     <div className={`loading-screen${visible ? '' : ' loading-exit'}`} aria-hidden={!visible}>
       <div className="loading-card" role={visible ? 'status' : undefined} aria-live="polite">
         <div className="loading-brand"><BrandMark /><span>pixelroom<span>.</span></span></div>
-        <div className="loading-orbit" aria-hidden="true"><i /><i /><b /></div>
-        <p className="loading-kicker">A SMALL SPACE FOR BIG IDEAS</p>
-        <p className="loading-credit"><span>{typedCreator}</span><i aria-hidden="true" /></p>
-        <a className={`loading-link${typedCreator.length > 23 ? ' loading-link-visible' : ''}`} href="https://www.linkedin.com/in/sukhilaal/" target="_blank" rel="noreferrer" tabIndex={visible && typedCreator.length > 23 ? 0 : -1}>
-          <span className="linkedin-mark">in</span> Follow on LinkedIn <ArrowUpRight size={14} />
-        </a>
+        <StorefrontLoadingScene />
+        <div className="loading-credit-row">
+          <p className="loading-credit"><span>{typedCreator}</span><i aria-hidden="true" /></p>
+          <a className={`loading-link${typedCreator.length > 23 ? ' loading-link-visible' : ''}`} href="https://www.linkedin.com/in/sukhilaal/" target="_blank" rel="noreferrer" tabIndex={visible && typedCreator.length > 23 ? 0 : -1}>
+            <span className="linkedin-mark">in</span> Follow on LinkedIn <ArrowUpRight size={14} />
+          </a>
+        </div>
         <div className="loading-track" aria-hidden="true"><i /></div>
       </div>
     </div>
@@ -574,7 +592,7 @@ export default function App() {
       setTypedCreator(credit.slice(0, index));
       if (index >= credit.length) window.clearInterval(typing);
     }, 62);
-    const dismiss = window.setTimeout(() => setLoading(false), 3900);
+    const dismiss = window.setTimeout(() => setLoading(false), 6200);
     return () => {
       window.clearInterval(typing);
       window.clearTimeout(dismiss);

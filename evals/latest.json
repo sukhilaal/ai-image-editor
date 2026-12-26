@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "status": "not-run",
+  "message": "Run the LLM image-edit evaluations workflow to publish measured scores.",
+  "leaderboard": []
+}

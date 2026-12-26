@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sunset-sky",
+    "prompt": "Change only the sky in this illustration to a warm sunset with soft coral and golden clouds. Preserve the house, hills, trees, layout, and illustration style.",
+    "rubric": "The sky is visibly changed to a warm sunset with coral and golden tones. The house, hills, trees, composition, and original illustration style remain recognizable and intact."
+  },
+  {
+    "id": "blue-house",
+    "prompt": "Repaint only the small house a soft blue. Keep the roof, hills, sky, trees, and all other colors and details unchanged.",
+    "rubric": "The house exterior is visibly soft blue. The roof, hills, sky, trees, composition, and illustration style are preserved without unrelated edits."
+  },
+  {
+    "id": "red-balloon",
+    "prompt": "Add one small red balloon in the open sky above the house, with a thin string. Keep the existing landscape and illustration unchanged.",
+    "rubric": "There is one small red balloon with a thin string in the sky above the house. The original landscape, house, composition, and illustration style remain intact."
+  }
+]

@@ -1,0 +1,48 @@
+name: LLM image-edit evaluations
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Comma-separated Gemini image models to compare
+        required: false
+        default: gemini-3.1-flash-image,gemini-nano-banana-3
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run image-edit evaluations
+        run: npm run eval:llm
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EVAL_MODELS: ${{ inputs.models }}
+          GEMINI_EVAL_JUDGE_MODEL: gemini-3.5-flash-lite
+
+      - name: Publish the updated score board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/latest.json README.md
+          if git diff --cached --quiet; then
+            echo "No score board changes to publish."
+          else
+            git commit -m "Update LLM image-edit evaluation scores"
+            git push
+          fi
